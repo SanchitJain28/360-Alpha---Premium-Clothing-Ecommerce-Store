@@ -1,0 +1,67 @@
+/* -------------------------------------------------
+   Global
+   ------------------------------------------------- */
+.mobile_menu {
+  margin:0; padding:0;
+  list-style:none;
+  position:relative;
+  width:100%;
+  overflow:hidden;
+}
+.mobile_menu a {
+  display:flex; align-items:center;
+  height:48px;
+  color:#fff !important;
+  text-transform:uppercase;
+  font-weight:500;
+  letter-spacing:1.5px;
+  font-size:1.4rem;
+  text-decoration:none;
+}
+
+/* Arrow for parents */
+.mobile_menu li.hasChild > a::after {
+  content:">";
+  margin-left:auto;
+  padding-left:10px;
+  color:#aaa;
+}
+
+/* -------------------------------------------------
+   Sliding panels
+   ------------------------------------------------- */
+.mobile_menu .submenu {
+  position:absolute;
+  top:0; left:100%;          /* off-screen right */
+  width:100%; height:100%;
+  background:#111;
+  transition:transform .35s ease;
+  transform:translateX(0);
+}
+
+/* Active = slide in */
+.mobile_menu li.active > .submenu {
+  transform:translateX(-100%);
+}
+
+/* -------------------------------------------------
+   Header (back + title) – injected by JS
+   ------------------------------------------------- */
+.mobile_menu .submenu .menu-header {
+  display:flex; align-items:center;
+  height:56px; padding:0 20px;
+  background:rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.mobile_menu .submenu .menu-header .back-btn {
+  font-size:1.8rem; color:#aaa;
+}
+.mobile_menu .submenu .menu-header .title {
+  margin-left:20px;
+  font-size:1.35rem;
+  color:#ccc;
+}
+
+/* Indent deeper levels (optional) */
+.mobile_menu .submenu .submenu a {padding-left:40px;}
+.mobile_menu .submenu .submenu .submenu a {padding-left:60px;}

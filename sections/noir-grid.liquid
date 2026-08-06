@@ -1,0 +1,130 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: calc({{ section.settings.padding_top }}px * 0.75);
+    padding-bottom: calc({{ section.settings.padding_bottom }}px  * 0.75);
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+.section-{{ section.id }}-padding  .page-width {
+   max-width:100% !important;
+}
+@media screen and (min-width: 750px) {
+    .noir_grid {
+        column-gap: var(--noir-grid-desktop-horizontal-spacing);
+        row-gap: var(--noir-grid-desktop-vertical-spacing);
+    }
+    .grid--3-col-desktop .grid__item {
+        width: calc(33.33% - var(--noir-grid-desktop-horizontal-spacing) * 2 / 3);
+        max-width: calc(33.33% - var(--noir-grid-desktop-horizontal-spacing) * 2 / 3);
+    }
+}
+.noir_category_img {
+    display: grid;
+}
+.noir_grid_wrapper img{
+    width:100%;
+    height:auto;
+}
+{%- endstyle -%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="section-{{ section.id }}-padding">
+    <div class="page-width">
+      <div class="noir_grid  grid product-grid grid--2-col-tablet-down grid--3-col-desktop">
+        {% for block in section.blocks %}
+        <div class="grid__item scroll-trigger animate--slide-in">
+          <a href="{{ block.settings.url }}" class="noir_grid_wrapper">
+            <div class="noir_category_img">
+            {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 900 | image_tag: class: '' }}
+            {%- else -%}
+              {{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+            </div>
+            {%- unless block.settings.category == blank -%}
+              <p class="h4">{{ block.settings.category }}</p>
+              <div class="grid_content">
+                {{ block.settings.content }}
+              </div>
+            {%- endunless -%}
+          </a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Noir Grid",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Grid",
+      "type": "grid",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Noir Grid"
+    }
+  ]
+}
+{% endschema %}

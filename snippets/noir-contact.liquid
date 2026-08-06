@@ -1,0 +1,123 @@
+<style>
+    .noir-form--contact {
+      margin: 90px 0 30px 0;
+    }
+    .noir-form--contact h1 {
+    margin: 0 0 35px 0;
+    line-height: 121%;
+    font-family: "Georgia";
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    }
+    .form_content h2{
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #000;
+    font-weight:600;
+    }
+    .form_content p,.form_content a{
+    font-size: 11px;
+    line-height: 180%;
+    letter-spacing: normal;
+    color: #000;
+    text-transform:uppercase;
+    }
+    .form_content p.contact_info {
+      /*text-transform: inherit;*/
+      text-transform: capitalize;
+      font-size: 12px;
+    }
+    .form_enquiry{
+    margin-bottom:35px;
+    }
+    .form_enquiry p{
+    margin-bottom:0;
+    margin-top:0;
+    }
+  .contact .field__label{
+     display:none;
+  }
+  .contact .field__input, .customer .field input {
+      padding:  10px !important;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: normal;
+      color: #666666;
+      background-color: transparent;
+      border: 0.1rem solid #c8c8c8;
+      transition: color 0.4s ease, background-color 0.4s ease;
+  }
+  .contact .field__input:focus,
+  .contact .field__input:not(:placeholder-shown),
+  .contact .field__input:-webkit-autofill,
+  .customer .field input:focus,
+  .customer .field input:not(:placeholder-shown),
+  .customer .field input:-webkit-autofill {
+      padding:  10px !important;
+  }
+  .field:after, .field:before
+   {
+      display:none;
+  }
+  .field:after, .field:before,.field__input:focus,.field__input:hover
+   {
+      box-shadow: unset !important;
+      outline: 0 !important;
+      border-radius: 0 !important;
+  }
+  .field__input::placeholder {
+    color: #121212bf;
+    opacity: 1;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: "Optima";
+  }
+  .contact__button .button{
+   width:100%;
+  }
+  @media only screen and (max-width: 900px) {
+    .noir-form--contact {
+      margin: 0px 0 20px 0;
+    }
+      .form_enquiry {
+          margin-bottom: 20px;
+      }
+      .noir-form--contact h1 {
+      margin: 0 0 20px 0;
+      font-size: 20px;
+  }
+  }
+</style>
+<div class="noir-form--contact">
+  <h1>Contact</h1>
+  <div class="form_content">
+    <div class="form_enquiry">
+      <h2>General Inquiries</h2>
+      <p><a href="mailto:shop@360alpha.com" target="_blank">SHOP@360ALPHA.COM</a></p>
+    </div>
+    <div class="form_enquiry">
+      <h2>Domestic Returns</h2>
+      <p><a href="#" target="_blank">RETURNS.360ALPHA.COM</a></p>
+    </div>
+    <div class="form_enquiry">
+      <h2>International Returns</h2>
+      <p><a title="Global-E" href="#" target="_blank">Global-E Portal</a></p>
+    </div>
+    <p>
+      <a href="#" target="_blank">Send us a message<br></a>
+    </p>
+    <p class="contact_info">
+      To&nbsp;ensure you receive emails from 360 ALPHA, please check your spam folder for messages from Fear of God.
+      Make sure that your email settings are up to date by adding our
+      <a href="mailto:shop@360alpha.com" target="_blank">shop@360alpha.com</a>&nbsp;<span
+        >email address to your Safe Senders list.&nbsp;</span
+      >
+    </p>
+  </div>
+</div>

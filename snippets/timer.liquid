@@ -1,0 +1,70 @@
+<style>
+
+</style>
+<script>
+  function updateTimer() {
+    const timer = document.querySelectorAll('.countdown-timer-bar__number');
+    let days = parseInt(timer[0].textContent);
+    let hours = parseInt(timer[1].textContent);
+    let minutes = parseInt(timer[2].textContent);
+    let seconds = parseInt(timer[3].textContent);
+
+    setInterval(() => {
+      if (seconds > 0) seconds--;
+      else if (minutes > 0) {
+        minutes--;
+        seconds = 59;
+      } else if (hours > 0) {
+        hours--;
+        minutes = 59;
+        seconds = 59;
+      } else if (days > 0) {
+        days--;
+        hours = 23;
+        minutes = 59;
+        seconds = 59;
+      }
+
+      timer[0].textContent = String(days).padStart(2, '0');
+      timer[1].textContent = String(hours).padStart(2, '0');
+      timer[2].textContent = String(minutes).padStart(2, '0');
+      timer[3].textContent = String(seconds).padStart(2, '0');
+
+      if (days === 0 && hours === 0 && minutes === 0 && seconds === 0) clearInterval();
+    }, 1000);
+  }
+  window.onload = updateTimer;
+</script>
+<div class="countdown-timer-bar">
+  <div class="countdown-timer-bar__block">
+    <span class="countdown-timer-bar__number">02</span>
+    <span class="countdown-timer-bar__label">d</span>
+  </div>
+  <div class="countdown-timer-bar__delimiter" bis_skin_checked="1">
+    <svg width="3" height="10" viewBox="0 0 3 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0.62 7.732H2.798V10H0.62V7.732ZM0.62 0.586H2.798V2.854H0.62V0.586Z" fill="currentColor"></path>
+    </svg>
+  </div>
+  <div class="countdown-timer-bar__block">
+    <span class="countdown-timer-bar__number">02</span>
+    <span class="countdown-timer-bar__label">hrs</span>
+  </div>
+  <div class="countdown-timer-bar__delimiter" bis_skin_checked="1">
+    <svg width="3" height="10" viewBox="0 0 3 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0.62 7.732H2.798V10H0.62V7.732ZM0.62 0.586H2.798V2.854H0.62V0.586Z" fill="currentColor"></path>
+    </svg>
+  </div>
+  <div class="countdown-timer-bar__block">
+    <span class="countdown-timer-bar__number">44</span>
+    <span class="countdown-timer-bar__label">min</span>
+  </div>
+  <div class="countdown-timer-bar__delimiter" bis_skin_checked="1">
+    <svg width="3" height="10" viewBox="0 0 3 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0.62 7.732H2.798V10H0.62V7.732ZM0.62 0.586H2.798V2.854H0.62V0.586Z" fill="currentColor"></path>
+    </svg>
+  </div>
+  <div class="countdown-timer-bar__block">
+    <span class="countdown-timer-bar__number">20</span>
+    <span class="countdown-timer-bar__label">sec</span>
+  </div>
+</div>

@@ -1,0 +1,232 @@
+<div class="product-gallery">
+
+  <!-- Mobile Swiper -->
+  <div class="product-gallery__mobile swiper">
+    <div class="swiper-wrapper">
+      {% for media in product.media %}
+        {% if media.media_type == 'image' %}
+          <div class="swiper-slide product-gallery__item">
+            <img
+              srcset="{{ media | image_url: width: 800 }} 800w,
+                      {{ media | image_url: width: 1200 }} 1200w,
+                      {{ media | image_url: width: 1600 }} 1600w"
+              sizes="(max-width: 767px) 100vw, 50rem"
+              src="{{ media | image_url: width: 1200 }}"
+              alt="{{ media.alt | escape }}"
+              loading="lazy"
+              class="product-gallery__image"
+            >
+            <button
+              class="zoom-btn pdp-zoom-btn"
+              aria-label="Zoom image"
+              onclick="openGalleryPopup({{ forloop.index0 }})">
+              <span class="hidden">Zoom</span>
+            </button>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <!-- Desktop Gallery -->
+  <div class="product-gallery__desktop">
+    {% for media in product.media %}
+      {% if media.media_type == 'image' %}
+        <div class="product-gallery__item">
+          <img
+            srcset="{{ media | image_url: width: 800 }} 800w,
+                    {{ media | image_url: width: 1200 }} 1200w,
+                    {{ media | image_url: width: 1600 }} 1600w"
+            sizes="50rem"
+            src="{{ media | image_url: width: 1200 }}"
+            alt="{{ media.alt | escape }}"
+            loading="lazy"
+            class="product-gallery__image"
+          >
+          <button
+            class="zoom-btn pdp-zoom-btn"
+            aria-label="Zoom image"
+            onclick="openGalleryPopup({{ forloop.index0 }})">
+            <span class="hidden">Zoom</span>
+          </button>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+</div>
+
+<div id="galleryPopup" class="gallery-popup" aria-hidden="true">
+  <button class="gallery-popup__close" onclick="closeGalleryPopup()" aria-label="Close">
+    <span class="hidden">Close</span>
+  </button>
+
+  <div class="gallery-popup__content" role="region" aria-label="Product image gallery">
+    {% for media in product.media %}
+      {% if media.media_type == 'image' %}
+        <div class="gallery-popup__item">
+          <img
+            srcset="{{ media | image_url: width: 1200 }} 1200w,
+                    {{ media | image_url: width: 1800 }} 1800w,
+                    {{ media | image_url: width: 2400 }} 2400w"
+            sizes="100vw"
+            src="{{ media | image_url: width: 1200 }}"
+            alt="{{ media.alt | escape }}"
+            loading="lazy"
+          >
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+
+    @media screen and (min-width: 768px) {
+        .product-gallery {
+            width: 34rem;
+            margin-left: calc(100% - 34rem);
+        }
+    }
+  @media screen and (min-width: 1050px) {
+    .product-gallery {
+      width: 50rem;
+      margin-left: calc(100% - 50rem);
+    }
+  }
+
+  /* Common item/image styles */
+  .product-gallery__item { position: relative; }
+  .product-gallery__image { width: 100%; height: auto; display: block;aspect-ratio: 3 / 4; }
+
+  /* Desktop layout */
+  .product-gallery__desktop {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .product-gallery__mobile { display: none; }
+
+  /* Mobile layout */
+  @media (max-width: 767px) {
+    .product-gallery__desktop { display: none; }
+    .product-gallery__mobile { display: block; }
+  }
+
+  /* Swiper pagination */
+  .swiper-pagination-bullet {
+    background: #000;
+    opacity: 0.3;
+  }
+  .swiper-pagination-bullet-active { opacity: 1; }
+
+  /* Zoom button */
+  .zoom-btn {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    background: none;
+    border: none;
+    cursor: url(https://cdn.shopify.com/s/files/1/0607/6750/2584/files/zoom-plus.png?v=1765730161), auto !important;
+    transition: opacity .25s ease;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .product-gallery__item:hover .zoom-btn {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  @media (hover: none) {
+    .zoom-btn { display: none; }
+  }
+
+  /* Popup */
+  .gallery-popup {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    z-index: 9999;
+    display: none;
+    overflow-y: auto;
+  }
+  .gallery-popup.active {
+    display: block;
+  }
+  .gallery-popup[aria-hidden="false"] {
+    display: block;
+  }
+
+  .gallery-popup__close {
+    border: none;
+    cursor: pointer;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 10000;
+    background: url(https://cdn.shopify.com/s/files/1/0607/6750/2584/files/close.svg?v=1762417067) center/ auto 21px no-repeat !important;
+    width: calc(5.20833vw + 21px);
+    height: calc(5.20833vw + 21px);
+  }
+  @media (max-width: 767px) {
+    .gallery-popup__close {
+      width: 53px;
+      height: 53px;
+      background-size: 13px auto !important;
+    }
+  .product-gallery { margin-bottom: 2rem; }
+  }
+
+  .gallery-popup__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .gallery-popup__content img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>
+
+<script>
+  function openGalleryPopup(index) {
+    const popup = document.getElementById('galleryPopup');
+    popup.classList.add('active');
+    popup.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    const items = popup.querySelectorAll('.gallery-popup__item');
+    items[index]?.scrollIntoView({ block: 'start' });
+  }
+
+  function closeGalleryPopup() {
+    const popup = document.getElementById('galleryPopup');
+    popup.classList.remove('active');
+    popup.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.innerWidth > 767) return;
+
+    new Swiper('.product-gallery__mobile', {
+      slidesPerView: 1,
+      spaceBetween: 0,
+      speed: 650,
+      resistanceRatio: 0.85,
+      longSwipesRatio: 0.15,
+      longSwipesMs: 300,
+      followFinger: true,
+      touchReleaseOnEdges: true,
+      /*pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },*/
+    });
+  });
+</script>

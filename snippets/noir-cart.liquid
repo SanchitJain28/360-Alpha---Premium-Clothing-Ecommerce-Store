@@ -1,0 +1,381 @@
+<div class="cart-items" role="list">
+  {%- for item in cart.items -%}
+    {%- liquid
+      assign has_qty_rules = false
+      if item.variant.quantity_rule.increment > 1 or item.variant.quantity_rule.min > 1 or item.variant.quantity_rule.max != null
+        assign has_qty_rules = true
+      endif
+
+      assign has_vol_pricing = false
+      if item.variant.quantity_price_breaks.size > 0
+        assign has_vol_pricing = true
+      endif
+    -%}
+
+    <div
+      id="CartDrawer-Item-{{ item.index | plus: 1 }}"
+      class="cart-item{% if item.parent_relationship.parent != null %} cart-item__nested-line{% endif %}"
+      role="listitem"
+    >
+      <!-- IMAGE -->
+      <div class="cart-item__media">
+        {% if item.image %}
+          <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"></a>
+          <img
+            class="cart-item__image"
+            src="{{ item.image | image_url: width: 300 }}"
+            alt="{{ item.image.alt | escape }}"
+            loading="lazy"
+            width="150"
+            height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+          >
+        {% endif %}
+      </div>
+
+      <!-- DETAILS -->
+      <div class="cart-item__details">
+        <div class="cart_item_info">
+          <a href="{{ item.url }}" class="cart-item__name h4 break">
+            {{ item.product.title | escape }}
+          </a>
+
+          {%- if item.product.has_only_default_variant == false -%}
+            <div class="product-option" style="margin-bottom: 10px; color: #737373;">
+              {%- for option in item.options_with_values -%}
+                {{ option.value }}
+                {%- unless forloop.last %} / {% endunless %}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          <!-- PRICE -->
+          {% if item.original_price != item.final_price %}
+            <div class="cart-item__discounted-prices">
+              <s class="cart-item__old-price">
+                {{ item.original_price | money }}
+              </s>
+              <strong class="cart-item__final-price">
+                {{ item.final_price | money }}
+              </strong>
+            </div>
+          {% else %}
+            <div class="cart-item__price">
+              {{ item.original_price | money }}
+            </div>
+          {% endif %}
+
+          <!-- LINE DISCOUNTS -->
+          <ul class="discounts list-unstyled" role="list">
+            {% for discount in item.line_level_discount_allocations %}
+              <li class="discounts__discount">
+                {{ 'icon-discount.svg' | inline_asset_content }}
+                {{ discount.discount_application.title }}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <quantity-popover>
+          <div class="cart-item__quantity-wrapper">
+            <div class="quantity-popover-container{% if has_qty_rules or has_vol_pricing %} quantity-popover-container--hover{% endif %}">
+              <span>QTY:</span>
+              <quantity-input class="quantity cart-quantity">
+                <button class="quantity__button" name="minus" type="button">
+                  <span class="svg-wrapper">
+                    {{ 'icon-minus.svg' | inline_asset_content }}
+                  </span>
+                </button>
+
+                <input
+                  class="quantity__input"
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
+                  min="0"
+                  data-min="0"
+                  {% if item.variant.quantity_rule.max != null %}
+                    {% assign max_qty = item.variant.quantity_rule.max %}
+                    {% if max_qty > 10 %}{% assign max_qty = 10 %}{% endif %}
+                    max="{{ max_qty }}"
+                  {% else %}
+                    max="10"
+                  {% endif %}
+                  step="{{ item.variant.quantity_rule.increment }}"
+                  data-quantity-variant-id="{{ item.variant.id }}"
+                  data-index="{{ item.index | plus: 1 }}"
+                  id="Drawer-quantity-{{ item.index | plus: 1 }}"
+                  data-raw-price="{{ item.final_price }}"
+                  data-old-qty="{{ item.quantity }}"
+                >
+
+                <button class="quantity__button" name="plus" type="button">
+                  <span class="svg-wrapper">
+                    {{ 'icon-plus.svg' | inline_asset_content }}
+                  </span>
+                </button>
+              </quantity-input>
+            </div>
+
+            {% if has_qty_rules or has_vol_pricing %}
+              <button
+                type="button"
+                class="quantity-popover__info-button button button--tertiary"
+                aria-expanded="false"
+              >
+                {{ 'icon-info.svg' | inline_asset_content }}
+                <span>
+                  {% if has_vol_pricing %}
+                    {{ 'products.product.volume_pricing.note' | t }}
+                  {% else %}
+                    {{ 'products.product.quantity.note' | t }}
+                  {% endif %}
+                </span>
+              </button>
+            {% endif %}
+
+            {% if has_qty_rules or has_vol_pricing %}
+              <div class="cart-items__info quantity-popover__info" hidden>
+                <div class="quantity__rules caption">
+                  {% if item.variant.quantity_rule.increment > 1 %}
+                    <span>
+                      {{ 'products.product.quantity.multiples_of' | t: quantity: item.variant.quantity_rule.increment }}
+                    </span>
+                  {% endif %}
+                  {% if item.variant.quantity_rule.min > 1 %}
+                    <span>
+                      {{ 'products.product.quantity.min_of' | t: quantity: item.variant.quantity_rule.min }}
+                    </span>
+                  {% endif %}
+                  {% if item.variant.quantity_rule.max != null %}
+                    <span>
+                      {{ 'products.product.quantity.max_of' | t: quantity: item.variant.quantity_rule.max }}
+                    </span>
+                  {% endif %}
+                </div>
+
+                {% if has_vol_pricing %}
+                  <volume-pricing>
+                    <ul class="list-unstyled">
+                      {% for price_break in item.variant.quantity_price_breaks %}
+                        <li>
+                          <span>{{ price_break.minimum_quantity }}+</span>
+                          <span>{{ price_break.price | money_with_currency }}/ea</span>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </volume-pricing>
+                {% endif %}
+              </div>
+            {% endif %}
+            {% comment %}
+              <div
+              id="CartDrawer-LineItemError-{{ item.index | plus: 1 }}"
+              class="cart-item__error"
+              role="alert"
+              >
+              <small class="cart-item__error-text"></small>
+              {{ 'icon-error.svg' | inline_asset_content }}
+              </div>
+            {% endcomment %}
+          </div>
+        </quantity-popover>
+      </div>
+
+      <!-- QUANTITY + REMOVE -->
+      <div class="cart-item__actions{% if has_qty_rules or has_vol_pricing %} cart-item__quantity--info{% endif %}">
+        <!-- REMOVE -->
+        <cart-remove-button
+          id="CartDrawer-Remove-{{ item.index | plus: 1 }}"
+          data-index="{{ item.index | plus: 1 }}"
+        >
+          <button
+            type="button"
+            class="button button--tertiary cart-remove-button"
+            aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}"
+          >
+            Remove
+          </button>
+        </cart-remove-button>
+      </div>
+    </div>
+  {%- endfor -%}
+</div>
+
+<style>
+  .drawer__inner {
+    width: 40rem;
+    /*transition: transform .4s ease-out !important;*/
+  }
+
+  @media screen and (min-width: 990px) {
+    .cart-item__details {
+      width: 18rem !important;
+    }
+  }
+  cart-drawer .drawer__inner {
+    padding: 1rem 2.5rem !important;
+  }
+  .cart-item__details {
+    font-family: 'Georgia';
+    padding: 20px 0;
+    display: flex;
+    flex-flow: column;
+    justify-content: space-between;
+  }
+  .cart-item__actions {
+    padding: 20px 0;
+    display: flex;
+    flex-flow: column;
+    justify-content: flex-end;
+  }
+  .cart-item cart-remove-button {
+    display: flex;
+    margin-left: 0;
+  }
+  cart-remove-button .button {
+    font-family: 'Georgia';
+    width: auto;
+    border: 0;
+    min-width: 3.5rem;
+    min-height: auto !important;
+    font-size: 10px;
+    text-transform: initial;
+    text-decoration: underline;
+  }
+  .cart-drawer .cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 15px;
+  }
+  .cart_item_info dl {
+    margin: 0;
+  }
+  .cart-item__image {
+    display: flex;
+  }
+  .cart-item__name {
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+  .product-option {
+    font-size: 8px;
+    word-break: break-word;
+    line-height: normal;
+    font-family: var(--font-body-family);
+  }
+  .product-option dd,
+  .product-option dt {
+    color: #868484 !important;
+  }
+  .cart-item__price {
+    font-size: 13px;
+    margin-top: 15px;
+    color: #868484;
+  }
+  .quantity-popover-container span {
+    font-size: 9px;
+  }
+  .cart-item__quantity .product-option span {
+    color: #868484 !important;
+    font-size: 12px !important;
+  }
+  .drawer__cart-items-wrapper .quantity__button {
+    height: 15px;
+    width: 7px;
+  }
+  .drawer__cart-items-wrapper .quantity__input {
+    height: 12px;
+    width: 20px;
+    font-size: 10px;
+    padding: 0;
+    flex-grow: unset;
+    opacity: 1;
+    margin-top: 1px;
+    outline: none !important;
+    box-shadow: unset !important;
+  }
+  .quantity:before,
+  .quantity:after {
+    display: none;
+  }
+  .quantity-popover-container {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .quantity-popover-container {
+    font-size: 10px;
+  }
+  .drawer__cart-items-wrapper .quantity {
+    min-height: 15px;
+    width: 44px;
+    height: 15px;
+    border: 0;
+    display: inline-flex;
+    gap: 0;
+  }
+
+  .totals__total,
+  .totals__total-value {
+    font-size: 12px !important;
+    color: rgb(var(--color-foreground)) !important;
+  }
+  .totals {
+    margin-bottom: 2rem;
+    margin-top: 2rem;
+  }
+  .cart-drawer .tax-note {
+    display: none;
+  }
+  .drawer__inner-empty .button,
+  .cart__ctas button {
+    background: #000 !important;
+    color: #fff;
+    min-height: 3.6rem;
+    padding: 0 4rem;
+    font-size: 10px;
+  }
+  .cart__ctas {
+    display: block;
+  }
+  a.button.shop-all {
+    min-height: 3.6rem;
+    padding: 0 4rem;
+    font-size: 10px;
+  }
+  .drawer__footer {
+    border-top: 0;
+  }
+  @media screen and (max-width: 749px) {
+    .cart-drawer .cart-item__media {
+      width: 10rem;
+      min-width: 10rem;
+    }
+    .cart-drawer .cart-item {
+      margin-bottom: 15px;
+    }
+    .cart-item__price {
+      margin-top: 10px;
+    }
+  }
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('quantity-input').forEach((el) => {
+      const input = el.querySelector('input.quantity__input');
+      const minusBtn = el.querySelector('button[name="minus"]');
+
+      if (!input || !minusBtn) return;
+
+      minusBtn.addEventListener('click', (e) => {
+        let current = parseInt(input.value) || 1;
+        if (current <= 1) {
+          e.preventDefault();
+          input.value = 0;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    });
+  });
+</script>

@@ -1,0 +1,540 @@
+{%- comment -%}
+  Mobile Menu – 3-level, fully working
+  Usage: {% render 'mobile-menu' %}
+{%- endcomment -%}
+
+<nav class="mobile-menu" id="mobile-menu" aria-label="Main Navigation" aria-hidden="true">
+  <div class="mobile-menu__inner">
+    <!-- Header -->
+    <header class="mobile-menu__header">
+      <button type="button" class="mobile-menu__back" aria-label="Go back" hidden>
+        <span class="noir_icon icon-chevron-left"></span>
+      </button>
+      <button type="button" class="mobile-menu__close" aria-label="Close menu">
+        <span class="noir_icon icon-close"></span>
+      </button>
+    </header>
+
+    <!-- Content -->
+    <div class="mobile-menu__content">
+      <!-- Primary Level -->
+      <nav class="mobile-menu__pane" id="mm-primary" aria-hidden="false">
+        <ul class="mobile-menu__list">
+          {%- for link in linklists['noir-mobile-menu'].links -%}
+            {%- if link.links != blank -%}
+              <li class="mobile-menu__item " data-submenu="mm-{{ link.handle }}">
+                <a href="{{ link.url }}" class="mobile-menu__link" aria-haspopup="true">
+                  {{ link.title | escape }}
+                  <span class="noir_icon icon-chevron-right"></span>
+                </a>
+              </li>
+            {%- else -%}
+              <li class="mobile-menu__item{% if link.active %} mobile-menu__item--active{% endif %}">
+                <a href="{{ link.url }}" class="mobile-menu__link">{{ link.title | escape }}</a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+
+          <!-- Footer Links -->
+          {% if linklists.legal.links.size > 0 %}
+            {% for link in linklists.legal.links %}
+              <li class="mobile-menu__item mobile-menu__item--footer">
+                <a
+                  href="{{ link.url }}"
+                  class="mobile-menu__link"
+                  {% if link.url contains 'http' %}
+                    target="_blank" rel="noopener"
+                  {% endif %}
+                >
+                  {{ link.title }}
+                </a>
+              </li>
+            {% endfor %}
+          {% endif %}
+        </ul>
+      </nav>
+
+      <div class="mobile-menu__panes">
+        <!-- SECONDARY PANES -->
+        {%- for link in linklists['noir-mobile-menu'].links -%}
+          {%- assign mobile_title = link.title -%}
+          {%- assign mobile_links = link.links -%}
+          {%- if link.title == 'Shop' or link.title == 'SHOP' -%}
+            {%- if link.links.size == 1 -%}
+              {%- assign mobile_title = link.links.first.title -%}
+              {%- assign mobile_links = link.links.first.links -%}
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if mobile_links != blank -%}
+            <nav class="mobile-menu__pane" id="mm-{{ link.handle }}" data-parent="mm-primary" aria-hidden="true">
+              <header class="mobile-menu__pane-header">
+                <span class="mobile-menu__pane-title">{{ mobile_title | escape }}</span>
+              </header>
+              <ul class="mobile-menu__list mobile-menu__list--submenu">
+                {%- for child in mobile_links -%}
+                  {%- if child.links != blank -%}
+                    <li class="mobile-menu__item first-child" data-submenu="mm-{{ child.handle }}">
+                      <a href="{{ child.url }}" class="mobile-menu__link">
+                        {{ child.title | escape }}
+                      </a>
+                      <ul class="mobile-menu__list mobile-menu__list--grand">
+                        {%- for grand in child.links -%}
+                          <li class="mobile-menu__item">
+                            <a href="{{ grand.url }}" class="mobile-menu__link">{{ grand.title | escape }}</a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    </li>
+                  {%- else -%}
+                    <li class="mobile-menu__item">
+                      <a href="{{ child.url }}" class="mobile-menu__link">{{ child.title | escape }}</a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </nav>
+          {%- endif -%}
+        {%- endfor -%}
+        {% comment %}
+          <!-- TERTIARY PANES -->
+          {%- for link in section.settings.menu.links -%}
+            {%- if link.links != blank -%}
+              {%- for child in link.links -%}
+                {%- if child.links != blank -%}
+                  <nav class="mobile-menu__pane" id="mm-{{ child.handle }}" data-parent="mm-{{ link.handle }}" hidden aria-hidden="true">
+                    <header class="mobile-menu__pane-header">
+                      <span class="mobile-menu__pane-title">{{ child.title | escape }}</span>
+                    </header>
+                    <ul class="mobile-menu__list mobile-menu__list--tertiary">
+                      {%- for grand in child.links -%}
+                        <li class="mobile-menu__item">
+                          <a href="{{ grand.url }}" class="mobile-menu__link">{{ grand.title | escape }}</a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </nav>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {% endcomment %}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  :root {
+    --mm-bg: rgba(0, 0, 0, 0.95);
+    --mm-fg: #fff;
+    --mm-accent: #bbb;
+    --mm-transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    --nav-controls-height: 68px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+  .noir_icon {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 0;
+    width: 14px;
+    height: 14px;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  .noir_icon:is([class*='icon-']) {
+    background-color: #000;
+  }
+  .icon-close {
+    -webkit-mask-image: url(https://cdn.shopify.com/s/files/1/0607/6750/2584/files/close.svg?v=1762417067);
+    mask-image: url(https://cdn.shopify.com/s/files/1/0607/6750/2584/files/close.svg?v=1762417067);
+  }
+  .icon-chevron-left {
+    -webkit-mask-image: url(https://cdn.shopify.com/s/files/1/0607/6750/2584/files/chevron-left.svg?v=1762417069);
+    mask-image: url(https://cdn.shopify.com/s/files/1/0607/6750/2584/files/chevron-left.svg?v=1762417069);
+  }
+  .icon-chevron-right {
+    -webkit-mask-image: url(https://cdn.shopify.com/s/files/1/0607/6750/2584/files/chevron-right.svg?v=1762417069);
+    mask-image: url(https://cdn.shopify.com/s/files/1/0607/6750/2584/files/chevron-right.svg?v=1762417069);
+  }
+  .mobile-menu__pane .noir_icon {
+    width: 6px;
+    height: 12px;
+    margin-top: -4px;
+    margin-left: auto;
+  }
+  .mobile-menu__pane .noir_icon:is([class*='icon-']) {
+    background-color: #fff;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #0003;
+    overflow: hidden;
+
+    /* default OFF screen */
+    transform: translateX(-100%);
+    transition: transform 0.35s ease;
+    will-change: transform;
+  }
+
+  /* OPEN */
+  .mobile-menu[aria-hidden='false'] {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  /* CLOSE */
+  .mobile-menu[aria-hidden='true'] {
+    transform: translateX(-100%);
+  }
+
+  .mobile-menu__inner:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-backdrop-filter: blur(30px);
+    backdrop-filter: blur(30px);
+  }
+  .mobile-menu__inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .mobile-menu__header {
+    flex-shrink: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--nav-controls-height);
+    width: 100%;
+    padding-inline: 20px;
+  }
+  .mobile-menu__back,
+  .mobile-menu__close {
+    background: none;
+    border: none;
+    color: var(--mm-fg);
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+  }
+  .mobile-menu__back,
+  .mobile-menu__close {
+    background: transparent !important;
+  }
+  .mobile-menu__link:focus {
+    background: transparent !important;
+  }
+  button.mobile-menu__back {
+    display: flex;
+  }
+  .mobile-menu__back[hidden] .icon-chevron-left {
+    opacity: 0;
+  }
+  .mobile-menu__content {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+  .mobile-menu__pane {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    /* transition: transform var(--mm-transition);*/
+    opacity: 0;
+  }
+  /* ===============================
+   BASE FADE SETUP
+   =============================== */
+
+  .mobile-menu__pane {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+
+  /* ===============================
+   FADE IN (OPEN)
+   =============================== */
+
+  .mobile-menu__pane[aria-hidden='false'] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* ===============================
+   FADE OUT (CLOSE)
+   =============================== */
+
+  .mobile-menu__pane[aria-hidden='true'] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .mobile-menu__pane {
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+  #mm-primary {
+    transition-duration: 0.28s;
+  }
+
+  .mobile-menu__panes .mobile-menu__pane {
+    transition-duration: 0.35s;
+  }
+
+  /* ===============================
+   FIRST LEVEL (PRIMARY)
+   =============================== */
+  /*
+#mm-primary {
+  transform: translateX(-100%);
+  transition: transform var(--mm-transition);
+  will-change: transform;
+}
+
+
+#mm-primary[aria-hidden="false"] {
+  transform: translateX(0);
+}
+
+
+#mm-primary[aria-hidden="true"] {
+  transform: translateX(-100%);
+}
+*/
+
+  /* ===============================
+   SECOND LEVEL (SUB MENUS)
+   =============================== */
+  /*
+.mobile-menu__panes .mobile-menu__pane {
+  transform: translateX(100%);
+  transition: transform var(--mm-transition);
+  will-change: transform;
+}
+
+
+.mobile-menu__panes .mobile-menu__pane[aria-hidden="false"] {
+  transform: translateX(0);
+}
+
+
+.mobile-menu__panes .mobile-menu__pane[aria-hidden="true"] {
+  transform: translateX(100%);
+}
+*/
+  .mobile-menu__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mobile-menu__item {
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.08);*/
+  }
+  .first-child {
+    margin-top: 10px;
+  }
+  .mobile-menu__item--footer {
+    /* border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 1rem;*/
+  }
+  .mobile-menu__link {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px !important;
+    color: #fff !important;
+    align-items: center;
+    height: 48px;
+    padding: 0 24px 0 20px;
+    line-height: 1em;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    background: transparent !important;
+  }
+  .mobile-menu__list--grand .mobile-menu__link {
+    font-size: 11px !important;
+    color: #e0e0e0 !important;
+    height: 24px;
+    height: fit-content;
+  }
+  .mobile-menu__link:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .mobile-menu__pane-header {
+    margin-bottom: 5.01499H14rem;
+  }
+  .mobile-menu__pane-title {
+    font-size: 12px !important;
+    color: #000 !important;
+    align-items: center;
+    display: flex;
+    height: 48px;
+    padding: 0 20px;
+    line-height: 1em;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const menu = document.getElementById('mobile-menu');
+    if (!menu) return;
+
+    const backBtn = menu.querySelector('.mobile-menu__back'),
+      closeBtn = menu.querySelector('.mobile-menu__close'),
+      content = menu.querySelector('.mobile-menu__content'),
+      primary = menu.querySelector('#mm-primary'),
+      panesContainer = menu.querySelector('.mobile-menu__panes');
+
+    let history = [primary],
+      isTransitioning = false;
+
+    const showPane = (p) => {
+      if (isTransitioning || !p) return;
+      isTransitioning = true;
+      const cur = history[history.length - 1];
+      cur.setAttribute('aria-hidden', 'true');
+      p.removeAttribute('hidden');
+      p.setAttribute('aria-hidden', 'false');
+      history.push(p);
+      p.offsetHeight;
+      backBtn.hidden = false;
+      setTimeout(() => (isTransitioning = false), 300);
+    };
+
+    const goBack = () => {
+      if (history.length <= 1 || isTransitioning) return;
+      isTransitioning = true;
+      const cur = history.pop(),
+        prev = history[history.length - 1];
+      cur.setAttribute('aria-hidden', 'true');
+      prev.setAttribute('aria-hidden', 'false');
+      backBtn.hidden = history.length <= 1;
+      setTimeout(() => {
+        if (history.length === 1) panesContainer.hidden = true;
+        isTransitioning = false;
+      }, 300);
+    };
+
+    const open = () => {
+      menu.removeAttribute('hidden');
+      menu.offsetHeight; // 👈 force repaint
+      menu.setAttribute('aria-hidden', 'false');
+      primary.setAttribute('aria-hidden', 'false');
+      history = [primary];
+      backBtn.hidden = true;
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+
+      // ✅ Reset all submenus on open
+      const panes = menu.querySelectorAll('.mobile-menu__pane');
+      panes.forEach((pane, i) => {
+        if (i > 0) {
+          pane.setAttribute('aria-hidden', 'true');
+          pane.setAttribute('hidden', '');
+        }
+      });
+      panesContainer.hidden = true;
+    };
+
+    const close = () => {
+      menu.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        menu.setAttribute('hidden', '');
+        document.body.style.overflow = '';
+        history = [primary];
+        primary.setAttribute('aria-hidden', 'false');
+        panesContainer.hidden = true;
+
+        // ✅ Ensure all submenus are hidden on close
+        const panes = menu.querySelectorAll('.mobile-menu__pane');
+        panes.forEach((pane, i) => {
+          if (i > 0) {
+            pane.setAttribute('aria-hidden', 'true');
+            pane.setAttribute('hidden', '');
+          }
+        });
+      }, 300);
+    };
+
+    window.MobileMenu = { open, close };
+
+    content.addEventListener('click', (e) => {
+      const link = e.target.closest('.mobile-menu__link');
+      if (!link) return;
+
+      const item = link.parentElement;
+
+      // 1. Bypass check for your special class
+      if (item && item.classList.contains('first-child')) {
+        // Put any extra JS you want to run for this link here
+        console.log('Class .first-child detected. Navigating normally...');
+        return;
+      }
+
+      // 2. Standard submenu logic
+      const submenuId = item.dataset.submenu;
+      if (!submenuId) return;
+
+      e.preventDefault();
+      const submenu = document.getElementById(submenuId);
+      if (submenu) {
+        panesContainer.hidden = false;
+        showPane(submenu);
+      }
+    });
+
+    backBtn.addEventListener('click', goBack);
+    closeBtn.addEventListener('click', close);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.getAttribute('aria-hidden') === 'false') {
+        history.length > 1 ? goBack() : close();
+      }
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const f = menu.querySelectorAll('button,[href]'),
+        first = f[0],
+        last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  });
+
+  // Hamburger trigger
+  document.querySelector('.hamburger').addEventListener('click', () => {
+    window.MobileMenu.open();
+  });
+</script>

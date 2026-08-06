@@ -1,0 +1,82 @@
+{% if product.metafields.custom.color_name != blank %}
+<div class="noir-color-wrapper">
+  <div class="noir-color-label">
+    Color:
+    <span class="noir-selected-color">
+      {{ product.metafields.custom.color_name  }}
+    </span>
+  </div>
+
+  <div class="noir-color-swatches">
+    {% for item in product.metafields.custom.color_variant.value %}
+
+      {% assign is_active = false %}
+      {% if item.id == product.id %}
+        {% assign is_active = true %}
+      {% endif %}
+
+      <a href="{{ item.url }}" 
+         class="noir-color-swatch {% if is_active %}is-active{% endif %}">
+
+        {% if item.featured_media %}
+          <img 
+            src="{{ item.featured_media | img_url: '400x' }}"
+            alt="{{ item.title }}"
+            loading="lazy">
+        {% endif %}
+      </a>
+
+    {% endfor %}
+  </div>
+</div> 
+{%  endif %}
+<style>
+.noir-color-wrapper {
+    margin: 3.2rem 0 20px 0 !important;
+}
+/*.product-form__input {
+    margin: 3.2rem 0 20px 0 !important;
+}*/
+.noir-color-label {
+    font-size: 13px;
+    color: #000;
+    margin-bottom: 5px;
+}
+.product-form__input .form__label {
+    font-size: 13px;
+    color: #000;
+    margin-bottom: 0px;
+}
+.noir-selected-color {
+    color: #666666;
+}
+.noir-color-swatches {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.noir-color-swatch {
+  width: 75px;
+  height:100px;
+  border: 1px solid #ffffff ;
+  border-radius: 0px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 1px;
+  box-sizing: border-box;
+  aspect-ratio: 3 / 4;
+}
+.noir-color-swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.noir-color-swatch.is-active {
+  border: 1px solid #868484 ;
+}
+</style>

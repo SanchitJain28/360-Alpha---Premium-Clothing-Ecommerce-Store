@@ -1,0 +1,329 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: calc({{ section.settings.padding_top }}px * 0.75);
+    padding-bottom: calc({{ section.settings.padding_bottom }}px * 0.75);
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+.section-{{ section.id }}-padding  .page-width {
+   max-width:100% !important;
+}
+.noir_full_width{
+    max-width:100%;
+    padding:0 !important;
+}
+.noir_image_with_text_wrapper {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+}
+.noir_text {
+    /*padding: 8rem;*/
+    max-width: 76rem;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 2rem;
+}
+.noir_image_text img{
+    width:100%;
+    height:auto;
+    object-fit:cover;
+}
+.noir_text .heading{
+  margin: 0;
+  font-size: 40px;
+  line-height: 40px;
+  font-family: "Georgia", serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: normal;
+}
+.noir_text .rte{
+    margin-top:3rem;
+}
+.noir_text p {
+  font-size: 18px;
+  line-height: 33px;
+  font-weight: 400;
+  letter-spacing: normal;
+  margin: 10px 0 !important;
+}
+.noir_text a{
+    position: relative;
+}
+/*.noir_text a:after{
+     content: "";
+    position: absolute;
+    bottom: 1px;
+    left: 0;
+    right: 0;
+    height: var(--underline-height);
+    background-color: #000;
+}*/
+.button_wrapper {
+   margin-top: 40px;
+    display: flex;
+}
+.noir_html{
+  margin-top:40px;
+}
+@media screen and (min-width: 750px) {
+  .noir_text .heading {
+    font-size: 65px;
+    line-height: 65px;
+  }
+}
+@media screen and (min-width: 750px) and (max-width: 1250px) {
+  .noir_text .heading {
+    font-size: 50px;
+    line-height: 50px;
+  }
+  .noir_image_with_text_wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+  }
+   .section-{{ section.id }}-padding  .noir_text p {
+      font-size: 16px;
+      line-height: 24px;
+  }
+}
+@media screen and (max-width: 749px) {
+  .noir_image_with_text_wrapper {
+      display: flex;
+      flex-flow: column-reverse;
+      align-items: center;
+  }
+   .section-{{ section.id }}-padding  .noir_text p {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      letter-spacing: normal;
+      margin:0 0 10px 0 !important;
+      text-align: justify;
+  }
+  .noir_image_text{
+     display: flex;
+  }
+  .noir_text .rte,.noir_text .heading {
+      margin-top: 2rem;
+  }
+  .button_wrapper {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+  }
+  .noir_text {
+      padding: 2rem 2rem 0 2rem;
+  }
+  .noir_html{
+    margin-top:20px;
+  }
+}
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="section-{{ section.id }}-padding">
+    <div class="page-width noir_full_width">
+      <div class="noir_image_with_text_wrapper">
+        <div class="noir_text">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+
+              {%- when 'caption' -%}
+                <div class="caption">
+                  {{ block.settings.caption }}
+                </div>
+
+              {%- when 'heading' -%}
+                <h2 class="heading">
+                  {{ block.settings.heading }}
+                </h2>
+
+              {%- when 'text' -%}
+                <div class="rte {{ block.settings.text_style }}">
+                  {{ block.settings.text }}                  
+                </div>
+              {%- when 'html' -%}
+                <div class="noir_html">
+                  {{ block.settings.html }}
+                </div>
+              {%- when 'button' -%}
+                {%- if block.settings.button_label != blank -%}
+                  <div class="button_wrapper">
+                  <a
+                    href="{{ block.settings.button_link }}"
+                    class="button{% if block.settings.button_style_secondary %} button--secondary{% endif %}"
+                  >
+                    {{ block.settings.button_label }}
+                  </a>
+                </div>
+                {%- endif -%}
+
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+        {%- if section.settings.image != blank -%}
+          <div class="noir_image_text">
+            <img
+              src="{{ section.settings.image | image_url: width: 800 }}"
+              alt="{{ section.settings.image.alt | escape }}"
+              class="motion-reduce"
+              loading="lazy"
+              width="{{ section.settings.image.width }}"
+              height="{{ section.settings.image.height }}"
+            >
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Noir Image with Text",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Select image"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 52
+    }
+  ],
+  "blocks": [
+    {
+      "type": "caption",
+      "name": "Caption",
+      "settings": [
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption text",
+          "default": "Your caption text"
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "label": "Text style",
+          "options": [
+            { "value": "subtitle", "label": "Subtitle" },
+            { "value": "caption-with-letter-spacing", "label": "Caption with letter spacing" }
+          ],
+          "default": "caption-with-letter-spacing"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "label": "Size",
+          "options": [
+            { "value": "small", "label": "Small" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "large", "label": "Large" }
+          ],
+          "default": "medium"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading text",
+          "default": "Your section heading"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text content",
+          "default": "<p>Add your description here.</p>"
+        }
+      ]
+    },
+    {
+      "type": "html",
+      "name": "HTML",
+      "settings": [
+        {
+          "type": "html",
+          "id": "html",
+          "label": "HTML content"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_style_secondary",
+          "label": "Use outline style",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Noir Image with Text"
+    }
+  ]
+}
+{% endschema %}

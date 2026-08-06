@@ -1,0 +1,26 @@
+{% if cart == empty %}
+  <span class="svg-wrapper">
+    <span class="small-hide ">Bag &nbsp;</span>
+    <span class="large-up-hide"> 
+    {{ 'icon-cart.svg' | inline_asset_content }}
+    </span>
+  </span>
+{% else %}
+  <span class="svg-wrapper">
+     <span class="small-hide ">Bag &nbsp;</span>
+    <span class="large-up-hide cart-icon-wrapper" style="position: relative; display: flex; align-items: center;"> 
+    {{ 'icon-cart.svg' | inline_asset_content }}
+    {%- if cart.item_count < 100 -%}
+      <span class="cart-count-badge">({{ cart.item_count }})</span>
+    {%- endif -%}
+    </span>
+  </span>
+{% endif %}
+
+<span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+{%- if cart != empty -%}
+    {%- if cart.item_count < 100 -%}
+      <span aria-hidden="true" class="small-hide ">({{ cart.item_count }})</span>
+    {%- endif -%}
+    <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+{%- endif -%}

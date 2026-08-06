@@ -1,0 +1,159 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "THREE PILLARS BORN",
+            "heading_size": "h1"
+          }
+        },
+        "text_QmfFTi": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Born Out of Philosophy — A Reflection of Strength and Refinement</p>",
+            "text_style": "body"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "DISCOVER THE COLLECTION",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text_QmfFTi",
+        "button"
+      ],
+      "custom_css": [],
+      "settings": {
+        "image": "shopify://shop_images/image_23.webp",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-left",
+        "desktop_content_alignment": "left",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "noir_image_product_JztpGH": {
+      "type": "noir-image-product",
+      "blocks": {
+        "product_whxEpM": {
+          "type": "product",
+          "settings": {
+            "product": "no-inhibitions-classic-script-hoodie-green"
+          }
+        },
+        "product_3jekEQ": {
+          "type": "product",
+          "settings": {
+            "product": "no-inhibitions-classic-tee-1"
+          }
+        },
+        "product_gUfKCW": {
+          "type": "product",
+          "settings": {
+            "product": "nothing-to-prove-classic-tee"
+          }
+        }
+      },
+      "block_order": [
+        "product_whxEpM",
+        "product_3jekEQ",
+        "product_gUfKCW"
+      ],
+      "name": "Noir Image Product Slider",
+      "settings": {
+        "image": "shopify://shop_images/Banner_Grid.png",
+        "caption": "Comfortable, chic, stylish, and always in season.",
+        "color_scheme": "",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none"
+      }
+    },
+    "image_banner_Npxzik": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_3rgUrz": {
+          "type": "heading",
+          "settings": {
+            "heading": "THREE PILLARS  BORN",
+            "heading_size": "h1"
+          }
+        },
+        "text_ga9443": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Chic, well-crafted pieces that never go out of style. Whether you're dressing up or keeping it casual, find outfits that work for you.</p>",
+            "text_style": "body"
+          }
+        },
+        "buttons_Wk4xca": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "DISCOVER THE COLLECTION",
+            "button_link_1": "shopify://pages/lookbook",
+            "button_style_secondary_1": true,
+            "button_label_2": "SHOP",
+            "button_link_2": "shopify://collections/all",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_3rgUrz",
+        "text_ga9443",
+        "buttons_Wk4xca"
+      ],
+      "custom_css": [],
+      "settings": {
+        "image": "shopify://shop_images/image_35.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    }
+  },
+  "order": [
+    "image_banner",
+    "noir_image_product_JztpGH",
+    "image_banner_Npxzik"
+  ]
+}

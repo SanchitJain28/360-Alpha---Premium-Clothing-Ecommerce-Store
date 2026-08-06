@@ -1,0 +1,223 @@
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Layout */
+  .noir-policy-page {
+    display: flex;
+    max-width: 1168px;
+    margin: 90px auto 60px auto;
+    width: 100%;
+    padding: 0 1.5rem;
+    justify-content: space-between;
+    gap: 80px;
+  }
+
+  /* Sticky Menu */
+  .noir-policy-menu {
+    position: sticky;
+    top: calc(3.54167vw + 93px);
+    align-self: flex-start;
+    min-width: 180px;
+  }
+
+  .noir-policy-menu__list {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .noir-policy-menu__link {
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #000;
+    font-family: "Georgia" !important;
+  }
+
+  .noir-policy-menu__link.active {
+    text-decoration: underline;
+  }
+
+  /* Content */
+  .noir-policy-content {
+    width: 100%;
+    max-width: 838px;
+  }
+
+  .noir-policy-content__header {
+    display: flex;
+    align-items: center;
+  }
+
+  .noir-policy-content__heading {
+    line-height: 121%;
+    font-family: "Georgia";
+    margin: 0 0 16px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .noir-policy-content__grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #F1F1F1;
+  }
+  .noir-policy-content__grid p{
+      font-size:11px;
+  }
+  .noir-policy-content__grid p a{
+    color: rgba(var(--color-foreground), 0.75);
+  }
+    @media (max-width: 950px) {
+      .noir-policy-page {
+          flex-flow: column;
+          margin:0 auto 45px auto;
+          gap: 0px;
+      }
+  .noir-policy-menu__list {
+      list-style: none;
+      margin: 0 auto;
+      flex-direction: row;
+      justify-content: space-around;
+      align-items: center;
+      gap: unset;
+      padding: 10px 0;
+      display: flex;
+  }
+  .noir-policy-menu__link {
+    font-size: 11px;
+}
+  .noir-policy-content__heading {
+          margin: 16px 0;
+          font-size: 18px;
+  }
+  .noir-policy-menu {
+      position: relative;
+      top: 0;
+      align-self: flex-start;
+      width: 100%;
+          border-top: 1px solid #f1f1f1;
+          border-bottom: 1px solid #f1f1f1;
+  }
+  .noir-policy-content {
+      width: 100%;
+      /*max-width: 838px;*/
+              max-width: 100%;
+      padding: 0 5.33333vw;
+  }
+  .noir-policy-page {
+      padding: 0;
+  }
+    }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class=" section-{{ section.id }}-padding">
+    <div class="policy-page noir-policy-page">
+      <!-- STICKY MENU -->
+      {% if section.settings.policy_menu != blank %}
+        <nav class="noir-policy-menu">
+          <ul class="noir-policy-menu__list">
+            {% for link in section.settings.policy_menu.links %}
+              <li class="noir-policy-menu__item">
+                <a
+                  href="{{ link.url }}"
+                  class="noir-policy-menu__link {% if request.path == link.url %}active{% endif %}"
+                >
+                  {{ link.title }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+
+      <!-- CONTENT -->
+      <div class="noir-policy-content">
+        <div class="noir-policy-content__header">
+          <h2 class="noir-policy-content__heading inline-richtext">
+            {{ page.title }}
+          </h2>
+        </div>
+
+        <div class="grid grid--1-col grid--2-col-tablet noir-policy-content__grid">
+          {{ page.content }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Noir Policy",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "policy_menu",
+      "label": "Policy menu"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Noir Policy"
+    }
+  ]
+}
+{% endschema %}

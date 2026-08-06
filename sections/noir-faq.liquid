@@ -1,0 +1,438 @@
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+.section-{{ section.id }}-padding {
+  /*padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;*/
+   padding-top: 0;
+  padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+}
+
+@media screen and (min-width: 750px) {
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+}
+  /* ===============================
+     LAYOUT
+  ================================ */
+  .noir-faq-wrapper {
+    max-width: 1168px;
+    margin: 0px auto;
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 80px;
+  }
+
+  /* ===============================
+     LEFT STICKY MENU
+  ================================ */
+  .noir-faq-menu {
+    position: sticky;
+    top: 120px;
+    min-width: 180px;
+    align-self: flex-start;
+  }
+  .noir-faq-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .noir-faq-menu a {
+    display: block;
+    margin-bottom: 36px;
+    font-size: 12px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #000;
+    font-family: "Georgia" !important;
+    /*letter-spacing: calc(var(--font-header-menu-letter-spacing) * 0.1);*/
+  }
+  .noir-faq-menu a.active,
+  .noir-faq-menu a:hover {
+    text-decoration: underline;
+  }
+  /* ===============================
+     RIGHT CONTENT
+  ================================ */
+  .noir-faq-content {
+    width: 100%;
+    max-width: 840px;
+  }
+  .noir-faq-group {
+    margin-bottom: 90px;
+  }
+  .noir-faq-group__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .noir-faq-group__header h3 {
+    font-family: "Georgia";
+    margin: 0 0 16px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .expand-all {
+    background: none;
+    border: none;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  /* ===============================
+     ACCORDION
+  ================================ */
+  .accordion-item {
+  border-bottom: 0;
+  margin: 0 0 5px 0 !important;
+}
+.accordion-header {
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    line-height: 16px;
+    text-decoration: underline;
+    font-family: var(--font-heading-family);
+    padding: 5px 25px 5px 0;
+    border-bottom: 0;
+    -webkit-transition: border-color .4s;
+    -o-transition: border-color .4s;
+    transition: border-color .4s;
+    color: #000000 !important;
+}
+/*.accordion-header:before, .accordion-header:after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 12px;
+    height: 1px;
+    background-color: currentColor;
+    -webkit-transition: -webkit-transform .4s;
+    transition: -webkit-transform .4s;
+    -o-transition: transform .4s;
+    transition: transform .4s;
+    transition: transform .4s, -webkit-transform .4s;
+}*/
+.accordion-header:after {
+    -webkit-transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+    transform: rotate(90deg);
+}
+.accordion-item.active .accordion-header:after {
+    -webkit-transform: none;
+    -ms-transform: none;
+    transform: none;
+}
+
+.accordion-content {
+    display: none;
+    color: #333;
+    padding: 0;
+    font-weight: 400 !important;
+    font-size: 11px;
+    line-height: 16px;
+}
+.accordion-content p{
+  margin-top:0;
+  letter-spacing: 1px;
+}
+.accordion-item.active .accordion-content {
+  display: block;
+}
+.accordion-content ul{
+    padding: 0 0 0 13px;
+}
+.accordion-content ul li{
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 400 ;
+}
+  .noir-accordion {
+    border-top: 1px solid #f1f1f1;
+  }
+  .accordion-item {
+    border-bottom: 1px solid #f1f1f1;
+  }
+  .accordion-header{
+      display: flex;
+      position: relative;
+      line-height: 1;
+      height: 67px;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      padding-right: 12px;
+      text-decoration: none;
+      text-transform: capitalize;
+      font-size:12px;
+  }
+  .accordion-content p {
+      font-size: 11px;
+      padding-right: 12px;
+  }
+  .accordion-content {
+      margin-bottom: 1.5rem;
+      word-break: break-word;
+      overflow-x: auto;
+      text-transform: none;
+      font-size: 12px;
+      line-height: 150%;
+      letter-spacing: .14em;
+  }
+.accordion-header:before, .accordion-header:after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 9px;
+    height: 1px;
+    background-color: currentColor;
+    -webkit-transition: -webkit-transform .4s;
+    transition: -webkit-transform .4s;
+    -o-transition: transform .4s;
+    transition: transform .4s;
+    transition: transform .4s, -webkit-transform .4s;
+}
+  /* ===============================
+     MOBILE
+  ================================ */
+  @media (max-width: 768px) {
+
+
+  }
+  @media (max-width: 950px) {
+    .noir-faq-menu {
+        position: relative;
+        top: auto;
+        width: 100%;
+    }
+    .noir-faq-menu ul {
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        gap: unset;
+        padding: 10px 0;
+        display: flex;
+    }
+    .noir-faq-menu a {
+      
+        margin-bottom: 0;
+        font-size: 11px;
+    }
+    .noir-faq-menu {
+        position: relative;
+        top: auto;
+        width: 100%;
+        border-top: 1px solid #f1f1f1;
+        border-bottom: 1px solid #f1f1f1;
+    }
+    .noir-faq-wrapper {
+      flex-direction: column;
+      gap: 0px;
+      padding:0
+    }
+    .noir-faq-content {
+        padding: 0 5.33333vw;
+                max-width: 100%;
+    }
+    .noir-faq-group__header h3 {
+        margin: 16px 0;
+        font-size: 18px;
+    }
+    .noir-faq-group {
+        margin-bottom: 45px;
+    }
+  }
+{%- endstyle -%}
+  <div class="section-{{ section.id }}-padding">
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="noir-faq-wrapper">
+    <!-- LEFT MENU -->
+    <aside class="noir-faq-menu">
+      <ul>
+        {% for block in section.blocks %}
+          <li>
+            <a href="#faq-{{ block.id }}">
+              {{ block.settings.title }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </aside>
+
+    <!-- RIGHT CONTENT -->
+    <div class="noir-faq-content">
+      {% for block in section.blocks %}
+        <section id="faq-{{ block.id }}" class="noir-faq-group">
+          <div class="noir-faq-group__header">
+            <h3>{{ block.settings.title }}</h3>
+            <button class="expand-all" data-id="{{ block.id }}"></button>
+          </div>
+
+          <div class="noir-accordion">
+            {% for i in (1..5) %}
+              {% assign q = 'question_' | append: i %}
+              {% assign a = 'answer_' | append: i %}
+
+              {% if block.settings[q] != blank %}
+                <div class="accordion-item">
+                  <button class="accordion-header">
+                    {{ block.settings[q] }}
+                  </button>
+                  <div class="accordion-content">
+                    {{ block.settings[a] }}
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const menuLinks = document.querySelectorAll('.noir-faq-menu a');
+  const sections = document.querySelectorAll('.noir-faq-group');
+
+  /* ==========================
+     SMOOTH SCROLL ON CLICK
+  ========================== */
+  menuLinks.forEach(link => {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+
+      const targetId = this.getAttribute('href').replace('#', '');
+      const targetSection = document.getElementById(targetId);
+
+      if (!targetSection) return;
+
+      const offset = 110; // adjust if header height changes
+      const top =
+        targetSection.getBoundingClientRect().top +
+        window.pageYOffset -
+        offset;
+
+      window.scrollTo({
+        top: top,
+        behavior: 'smooth'
+      });
+    });
+  });
+
+  /* ==========================
+     ACTIVE MENU ON SCROLL
+  ========================== */
+  function setActiveMenu() {
+    let currentSectionId = '';
+
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 130;
+      if (window.scrollY >= sectionTop) {
+        currentSectionId = section.getAttribute('id');
+      }
+    });
+
+    menuLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + currentSectionId) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', setActiveMenu);
+  setActiveMenu();
+});
+</script>
+
+{% javascript %}
+  document.querySelectorAll('.accordion-header').forEach((header) => {
+    header.addEventListener('click', () => {
+      const item = header.parentElement;
+      item.classList.toggle('active');
+    });
+  });
+{% endjavascript %}
+{% schema %}
+{
+  "name": "Noir FAQ",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_group",
+      "name": "FAQ group",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Group title"
+        },
+
+        { "type": "text", "id": "question_1", "label": "Question 1" },
+        { "type": "richtext", "id": "answer_1", "label": "Answer 1" },
+
+        { "type": "text", "id": "question_2", "label": "Question 2" },
+        { "type": "richtext", "id": "answer_2", "label": "Answer 2" },
+
+        { "type": "text", "id": "question_3", "label": "Question 3" },
+        { "type": "richtext", "id": "answer_3", "label": "Answer 3" },
+
+        { "type": "text", "id": "question_4", "label": "Question 4" },
+        { "type": "richtext", "id": "answer_4", "label": "Answer 4" },
+
+        { "type": "text", "id": "question_5", "label": "Question 5" },
+        { "type": "richtext", "id": "answer_5", "label": "Answer 5" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Noir FAQ"
+    }
+  ]
+}
+{% endschema %}

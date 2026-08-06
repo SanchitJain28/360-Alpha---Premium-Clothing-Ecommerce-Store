@@ -1,0 +1,79 @@
+<fieldset class="js product-form__input product-form__input--swatch noir-color-wrapper">
+  
+  <legend class="form__label noir-color-label">
+    {{ option.name }}:
+    <span class="noir-selected-color" data-selected-value>
+      {{ option.selected_value }}
+    </span>
+  </legend>
+
+  <div class="noir-color-swatches">
+    {% for value in option.values %}
+
+      {%- liquid
+        assign option_disabled = true
+        if value.available
+          assign option_disabled = false
+        endif
+      -%}
+
+      {%- capture input_id -%}
+        {{ section.id }}-{{ option.position }}-{{ forloop.index0 }}
+      {%- endcapture -%}
+
+      {%- capture input_name -%}
+        {{ option.name }}-{{ option.position }}
+      {%- endcapture -%}
+
+      {%- capture input_dataset -%}
+        data-product-url="{{ value.product_url }}"
+        data-option-value-id="{{ value.id }}"
+      {%- endcapture -%}
+
+      {% assign option_index = option.position | minus: 1 %}
+      {% assign matched_variant = nil %}
+
+      {% for variant in product.variants %}
+        {% if variant.options[option_index] == value %}
+          {% assign matched_variant = variant %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+
+      <div class="noir-swatch-wrapper">
+
+        <!-- INPUT (hidden but required) -->
+        <input
+          type="radio"
+          id="{{ input_id }}"
+          name="{{ input_name }}"
+          value="{{ value | escape }}"
+          form="{{ product_form_id }}"
+          class="noir-swatch-input"
+          {% if value.selected %}checked{% endif %}
+          {% if option_disabled %}disabled{% endif %}
+          {{ input_dataset }}
+        >
+
+        <!-- LABEL (your UI) -->
+        <label
+          for="{{ input_id }}"
+          class="noir-color-swatch {% if value.selected %}is-active{% endif %}"
+        >
+
+          {% if matched_variant and matched_variant.featured_image %}
+            <img
+              src="{{ matched_variant.featured_image | image_url: width: 200 }}"
+              alt="{{ value }}"
+            >
+          {% elsif value.swatch.color %}
+            <span style="background: rgb({{ value.swatch.color.rgb }}); width:100%; height:100%; display:block;"></span>
+          {% endif %}
+
+        </label>
+
+      </div>
+
+    {% endfor %}
+  </div>
+</fieldset>

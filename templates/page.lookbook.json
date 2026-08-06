@@ -1,0 +1,185 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "noir_image_with_text_bFDkJj": {
+      "type": "noir-image-with-text",
+      "blocks": {
+        "heading_d8pNYe": {
+          "type": "heading",
+          "settings": {
+            "heading": "THREE PILLARS BORN"
+          }
+        },
+        "text_TBFYKi": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Three Pillars Born is the inaugural collection from 360 Alpha.</p><p>Built around three philosophical pillars: <strong>No Inhibitions, Contrarian, and Nothing To Prove</strong>, the collection presents elevated garments defined by structured silhouettes, durable construction, and a focus on material integrity.</p><p>Developed with an emphasis on proportion, longevity, and quality, each piece reflects the foundational standards of 360 Alpha.</p>"
+          }
+        },
+        "text_aLzJbT": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p></p><p>“A Civil Collection” will be available Fall 2025</p><p><a href=\"#\" title=\"Shop Collection\">Shop Collection</a></p>"
+          }
+        },
+        "html_6yqqez": {
+          "type": "html",
+          "disabled": true,
+          "settings": {
+            "html": "<p>“A Civil Collection” will be available Fall 2025</p>"
+          }
+        },
+        "button_3FRhPM": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Collection",
+            "button_link": "shopify://collections/three-pillars-born",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_d8pNYe",
+        "text_TBFYKi",
+        "text_aLzJbT",
+        "html_6yqqez",
+        "button_3FRhPM"
+      ],
+      "custom_css": [
+        "a {display: inline-flex;}"
+      ],
+      "name": "Noir Image with Text",
+      "settings": {
+        "image": "shopify://shop_images/LOOK_1_1_x1800_808d5dd0-4ae4-499d-b2ab-35347f9ffb1c.webp",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "noir_grid_8HGMW4": {
+      "type": "noir-grid",
+      "blocks": {
+        "grid_VygVT6": {
+          "type": "grid",
+          "settings": {
+            "image": "shopify://shop_images/image_232.png",
+            "category": "",
+            "content": "",
+            "url": ""
+          }
+        },
+        "grid_rMCtR3": {
+          "type": "grid",
+          "settings": {
+            "image": "shopify://shop_images/image_233.png",
+            "category": "",
+            "content": "",
+            "url": ""
+          }
+        },
+        "grid_fpbrpA": {
+          "type": "grid",
+          "settings": {
+            "image": "shopify://shop_images/image_234.png",
+            "category": "",
+            "content": "",
+            "url": ""
+          }
+        },
+        "grid_RpNQrL": {
+          "type": "grid",
+          "settings": {
+            "image": "shopify://shop_images/image_235.png",
+            "category": "",
+            "content": "",
+            "url": ""
+          }
+        },
+        "grid_Q8tPgc": {
+          "type": "grid",
+          "settings": {
+            "image": "shopify://shop_images/image_236.png",
+            "category": "",
+            "content": "",
+            "url": ""
+          }
+        },
+        "grid_MEng9C": {
+          "type": "grid",
+          "settings": {
+            "image": "shopify://shop_images/image_237.png",
+            "category": "",
+            "content": "",
+            "url": ""
+          }
+        },
+        "grid_DTDfN7": {
+          "type": "grid",
+          "settings": {
+            "image": "shopify://shop_images/image_238.png",
+            "category": "",
+            "content": "",
+            "url": ""
+          }
+        },
+        "grid_7Y8nEV": {
+          "type": "grid",
+          "settings": {
+            "image": "shopify://shop_images/image_239.png",
+            "category": "",
+            "content": "",
+            "url": ""
+          }
+        },
+        "grid_qkz6yY": {
+          "type": "grid",
+          "settings": {
+            "image": "shopify://shop_images/image_240.png",
+            "category": "",
+            "content": "",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "grid_VygVT6",
+        "grid_rMCtR3",
+        "grid_fpbrpA",
+        "grid_RpNQrL",
+        "grid_Q8tPgc",
+        "grid_MEng9C",
+        "grid_DTDfN7",
+        "grid_7Y8nEV",
+        "grid_qkz6yY"
+      ],
+      "name": "Noir Grid",
+      "settings": {
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "noir_image_with_text_bFDkJj",
+    "noir_grid_8HGMW4"
+  ]
+}

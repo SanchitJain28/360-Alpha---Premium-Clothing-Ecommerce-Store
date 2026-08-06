@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "start": "shopify theme pull --theme 163007398136 --store=360-alpha.myshopify.com && shopify theme dev --theme 163007398136 --store=360-alpha.myshopify.com",
+    "dev": "shopify theme dev --theme 163007398136 --store=360-alpha.myshopify.com",
+    "push": "shopify theme push --theme 163007398136 --store=360-alpha.myshopify.com",
+    "pull": "shopify theme pull --theme 163007398136 --store=360-alpha.myshopify.com",
+    "theme-list": "shopify theme list --store=360-alpha.myshopify.com"
+  }
+}
